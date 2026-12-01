@@ -1,0 +1,7 @@
+- name: Make sure that the cache directory is present
+  ansible.builtin.file:
+    path: /home/almalinux/cache
+    state: directory
+- name: Create + start VLLM container with Qwen-Image
+  ansible.builtin.shell: 'docker run -d --restart=always --device nvidia.com/gpu=all -v /home/almalinux/cache:/root/.cache -p 127.0.0.1:5500:5500 --ipc=host --name=inference docker.io/vllm/vllm-omni:latest vllm serve --port 5500 --model Qwen/Qwen-Image-2512 --omni  --gpu-memory-utilization 0.95 --served-model-name Qwen-Image --step-execution --max-num-seqs 4'
+
